@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이종수세무회계사무소 | 음악 웹카드</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:linear-gradient(135deg,#0f0c29 0%,#302b63 50%,#24243e 100%);
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  font-family:'Noto Sans KR',sans-serif;
+  padding:30px 16px;
+}
+
+/* 유튜브 플레이어 숨김 */
+#yt-player{position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;}
+
+.card{
+  background:linear-gradient(145deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+  border-radius:28px;
+  padding:40px 32px 32px;
+  width:100%;max-width:430px;
+  position:relative;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05);
+  color:#fff;
+}
+.bg-orb{position:absolute;border-radius:50%;pointer-events:none;}
+.bg-orb:nth-child(1){width:260px;height:260px;background:radial-gradient(#e94560,transparent 70%);top:-90px;right:-90px;opacity:.18;}
+.bg-orb:nth-child(2){width:180px;height:180px;background:radial-gradient(#c9a84c,transparent 70%);bottom:-60px;left:-60px;opacity:.14;}
+.bg-orb:nth-child(3){width:120px;height:120px;background:radial-gradient(#53d8fb,transparent 70%);top:40%;left:5%;opacity:.09;}
+
+/* 디스크 */
+.disc-area{display:flex;justify-content:center;margin-bottom:26px;position:relative;height:120px;}
+.disc{
+  width:110px;height:110px;border-radius:50%;
+  background:conic-gradient(#e94560 0deg,#c9a84c 60deg,#e94560 120deg,#0f3460 180deg,#c9a84c 240deg,#e94560 360deg);
+  display:flex;align-items:center;justify-content:center;
+  position:absolute;top:5px;
+  box-shadow:0 0 0 8px rgba(233,69,96,.1),0 0 0 16px rgba(233,69,96,.05);
+  transition:box-shadow .4s;
+}
+.disc.playing{
+  animation:spin 7s linear infinite;
+  box-shadow:0 0 0 10px rgba(233,69,96,.22),0 0 0 22px rgba(233,69,96,.09),0 0 50px rgba(233,69,96,.35);
+}
+.disc-inner{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#1a1a2e,#0f3460);
+  z-index:2;box-shadow:inset 0 2px 6px rgba(0,0,0,.6);
+}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* 음표 */
+.note{position:absolute;font-size:22px;opacity:0;pointer-events:none;z-index:20;}
+.note.on{animation:floatNote 2.8s ease-out infinite;}
+.note:nth-child(1){top:50px;left:40px;animation-delay:0s;}
+.note:nth-child(2){top:50px;right:40px;animation-delay:1.2s;}
+.note:nth-child(3){top:60px;left:46%;animation-delay:.6s;}
+@keyframes floatNote{
+  0%{transform:translateY(0) rotate(-12deg);opacity:.9;}
+  100%{transform:translateY(-80px) rotate(18deg) scale(.3);opacity:0;}
+}
+
+/* 트랙 정보 */
+.track-info{text-align:center;margin-bottom:18px;}
+.track-name{font-size:20px;font-weight:700;letter-spacing:.3px;margin-bottom:6px;line-height:1.4;}
+.track-artist{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase;}
+
+/* 파형 */
+.waveform{
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  height:44px;margin-bottom:18px;
+}
+.bar{width:4px;border-radius:3px;background:linear-gradient(to top,#e94560,#c9a84c);height:6px;transition:height .12s ease;}
+
+/* 진행바 */
+.prog-wrap{margin-bottom:16px;}
+.prog-rail{
+  width:100%;height:4px;background:rgba(255,255,255,.12);
+  border-radius:4px;cursor:pointer;position:relative;
+}
+.prog-fill{
+  height:100%;width:0%;
+  background:linear-gradient(to right,#e94560,#c9a84c);
+  border-radius:4px;transition:width .4s linear;
+  position:relative;
+}
+.prog-fill::after{
+  content:'';position:absolute;right:-6px;top:-5px;
+  width:14px;height:14px;border-radius:50%;
+  background:#c9a84c;box-shadow:0 0 10px rgba(201,168,76,.7);
+}
+.time-row{display:flex;justify-content:space-between;margin-top:8px;}
+.time-row span{font-size:11px;color:rgba(255,255,255,.3);}
+
+/* 컨트롤 */
+.controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:20px;}
+.btn-side{
+  width:40px;height:40px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);
+  font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .15s;
+}
+.btn-side:hover{background:rgba(255,255,255,.18);transform:scale(1.08);}
+.btn-play{
+  width:62px;height:62px;border-radius:50%;border:none;
+  background:linear-gradient(135deg,#e94560,#c9a84c);
+  color:#fff;font-size:24px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(233,69,96,.5);
+  transition:transform .15s,box-shadow .2s;
+}
+.btn-play:hover{transform:scale(1.08);box-shadow:0 8px 32px rgba(233,69,96,.65);}
+.btn-play:active{transform:scale(.96);}
+
+/* 볼륨 */
+.vol-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.vol-ic{font-size:15px;opacity:.45;}
+.vol-row input[type=range]{
+  flex:1;-webkit-appearance:none;height:3px;border-radius:3px;
+  background:rgba(255,255,255,.18);outline:none;cursor:pointer;
+}
+.vol-row input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+  background:#c9a84c;cursor:pointer;box-shadow:0 0 6px rgba(201,168,76,.5);
+}
+
+/* 태그 */
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.tag{
+  font-size:11px;padding:4px 14px;border-radius:20px;
+  background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);
+  letter-spacing:.5px;border:1px solid rgba(255,255,255,.08);
+}
+
+/* 유튜브 링크 버튼 */
+.yt-link{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:16px;padding:10px;border-radius:12px;
+  background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.2);
+  color:rgba(255,255,255,.6);font-size:12px;text-decoration:none;
+  transition:background .2s;cursor:pointer;
+}
+.yt-link:hover{background:rgba(255,0,0,.22);}
+.yt-ic{color:#ff0000;font-size:16px;}
+
+/* 상태 표시 */
+.status-bar{
+  text-align:center;font-size:11px;color:rgba(255,255,255,.3);
+  margin-bottom:14px;letter-spacing:1px;min-height:16px;
+}
+
+/* 푸터 */
+.footer-banner{
+  width:100%;max-width:430px;margin-top:20px;
+  background:linear-gradient(135deg,#1a2744 0%,#253562 50%,#1a2744 100%);
+  border-radius:16px;
+  padding:18px 28px;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  border-top:4px solid #c9a84c;
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+}
+.f-left{display:flex;align-items:flex-start;gap:12px;}
+.f-ico{
+  width:44px;height:44px;background:#c9a84c;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;border:2px solid #e0c070;margin-top:2px;
+}
+.f-name{display:block;font-family:'Nanum Myeongjo',serif;font-size:17px;font-weight:700;color:#fff;line-height:1.3;}
+.f-tax{display:block;font-family:'Nanum Myeongjo',serif;font-size:10px;color:#fff;letter-spacing:2px;margin:4px 0 0 4px;}
+.f-since{display:block;font-family:'Nanum Myeongjo',serif;font-size:10px;color:#fff;letter-spacing:2px;margin:2px 0 0 4px;}
+.f-right{display:flex;flex-direction:column;align-items:flex-end;text-align:right;}
+.f-right div{font-size:11.5px;color:#fff;line-height:1.9;}
+.footer-bottom{height:4px;width:100%;max-width:430px;background:linear-gradient(90deg,#c9a84c,#1a2744,#c9a84c);border-radius:0 0 4px 4px;}
+</style>
+</head>
+<body>
+
+<!-- 유튜브 플레이어 (숨김) -->
+<div id="yt-player"></div>
+
+<div class="card" id="card">
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+
+  <div class="disc-area">
+    <span class="note" id="n1">♪</span>
+    <span class="note" id="n2">♫</span>
+    <span class="note" id="n3">♩</span>
+    <div class="disc" id="disc">
+      <div class="disc-inner"></div>
+    </div>
+  </div>
+
+  <div class="track-info">
+    <div class="track-name" id="tname">로딩 중...</div>
+    <div class="track-artist" id="tartist">YouTube Music</div>
+  </div>
+
+  <div class="status-bar" id="status">▷ 재생 버튼을 눌러주세요</div>
+
+  <div class="waveform" id="wf"></div>
+
+  <div class="prog-wrap">
+    <div class="prog-rail" id="rail" onclick="seek(event)">
+      <div class="prog-fill" id="pf"></div>
+    </div>
+    <div class="time-row">
+      <span id="tc">0:00</span>
+      <span id="tt">0:00</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-side" onclick="skip(-10)" title="-10초">⏪</button>
+    <button class="btn-play" id="btnPlay" onclick="togglePlay()">▶</button>
+    <button class="btn-side" onclick="skip(10)" title="+10초">⏩</button>
+  </div>
+
+  <div class="vol-row">
+    <span class="vol-ic">🔈</span>
+    <input type="range" min="0" max="100" value="70" id="vol" oninput="setVol(this.value)">
+    <span class="vol-ic">🔊</span>
+  </div>
+
+  <div class="tags">
+    <span class="tag"># music</span>
+    <span class="tag"># youtube</span>
+    <span class="tag"># relax</span>
+    <span class="tag"># lofi</span>
+  </div>
+
+  <a class="yt-link" onclick="openYT()" href="javascript:void(0)">
+    <span class="yt-ic">▶</span>
+    <span>YouTube에서 원본 보기</span>
+  </a>
+</div>
+
+<div class="footer-banner">
+  <div class="f-left">
+    <div class="f-ico">⚖</div>
+    <div>
+      <span class="f-name">이종수세무회계사무소</span>
+      <span class="f-tax">TAX &amp; ACCOUNTING</span>
+      <span class="f-since">SINCE 2005</span>
+    </div>
+  </div>
+  <div class="f-right">
+    <div>서울 서초구 서초대로 23길 14</div>
+    <div>내방프라자 202호</div>
+    <div>02)3478-0932 &nbsp; 010-7579-0543</div>
+  </div>
+</div>
+<div class="footer-bottom"></div>
+
+<script>
+const VIDEO_ID = 'sq_bgLSm40I';
+const VIDEO_TITLE = '이 노래';
+const YT_URL = 'https://youtu.be/' + VIDEO_ID;
+
+let player = null;
+let playing = false;
+let timerID = null;
+let barTID = null;
+
+/* 파형 바 생성 */
+const wf = document.getElementById('wf');
+for(let i=0;i<30;i++){
+  const b=document.createElement('div');
+  b.className='bar';
+  b.style.height='6px';
+  wf.appendChild(b);
+}
+
+/* YouTube IFrame API 로드 */
+const tag = document.createElement('script');
+tag.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(tag);
+
+function onYouTubeIframeAPIReady(){
+  player = new YT.Player('yt-player',{
+    videoId: VIDEO_ID,
+    playerVars:{
+      autoplay:0,
+      controls:0,
+      rel:0,
+      modestbranding:1,
+      playsinline:1,
+    },
+    events:{
+      onReady: onReady,
+      onStateChange: onStateChange,
+    }
+  });
+}
+
+function onReady(e){
+  e.target.setVolume(70);
+  document.getElementById('tname').textContent = '▷ 준비 완료';
+  document.getElementById('status').textContent = '재생 버튼을 눌러주세요';
+
+  /* 제목 가져오기 시도 */
+  try{
+    const info = e.target.getVideoData();
+    if(info && info.title) document.getElementById('tname').textContent = info.title;
+  }catch(ex){}
+}
+
+function onStateChange(e){
+  if(e.data === YT.PlayerState.PLAYING){
+    playing = true;
+    document.getElementById('btnPlay').textContent = '⏸';
+    document.getElementById('disc').classList.add('playing');
+    document.getElementById('status').textContent = '♬ 재생 중';
+    startTimer();
+    animBars(true);
+    setNotes(true);
+    /* 제목 업데이트 */
+    try{
+      const info = player.getVideoData();
+      if(info && info.title) document.getElementById('tname').textContent = info.title;
+    }catch(ex){}
+  } else if(e.data === YT.PlayerState.PAUSED){
+    playing = false;
+    document.getElementById('btnPlay').textContent = '▶';
+    document.getElementById('disc').classList.remove('playing');
+    document.getElementById('status').textContent = '⏸ 일시정지';
+    clearInterval(timerID);
+    animBars(false);
+    setNotes(false);
+  } else if(e.data === YT.PlayerState.ENDED){
+    playing = false;
+    document.getElementById('btnPlay').textContent = '▶';
+    document.getElementById('disc').classList.remove('playing');
+    document.getElementById('status').textContent = '재생 완료';
+    clearInterval(timerID);
+    animBars(false);
+    setNotes(false);
+    document.getElementById('pf').style.width='100%';
+  } else if(e.data === YT.PlayerState.BUFFERING){
+    document.getElementById('status').textContent = '⟳ 버퍼링 중...';
+  }
+}
+
+function togglePlay(){
+  if(!player){
+    document.getElementById('status').textContent = 'API 로딩 중... 잠시 후 다시 시도해주세요.';
+    return;
+  }
+  if(playing){
+    player.pauseVideo();
+  } else {
+    player.playVideo();
+  }
+}
+
+function skip(sec){
+  if(!player) return;
+  const cur = player.getCurrentTime();
+  player.seekTo(cur + sec, true);
+}
+
+function seek(e){
+  if(!player) return;
+  const rail = document.getElementById('rail');
+  const rect = rail.getBoundingClientRect();
+  const ratio = (e.clientX - rect.left) / rect.width;
+  const total = player.getDuration();
+  player.seekTo(ratio * total, true);
+}
+
+function setVol(v){
+  if(player) player.setVolume(parseInt(v));
+}
+
+function startTimer(){
+  clearInterval(timerID);
+  timerID = setInterval(()=>{
+    if(!player || !playing) return;
+    try{
+      const cur = player.getCurrentTime();
+      const total = player.getDuration();
+      if(total > 0){
+        document.getElementById('pf').style.width = (cur/total*100) + '%';
+        document.getElementById('tc').textContent = fmt(cur);
+        document.getElementById('tt').textContent = fmt(total);
+      }
+    }catch(ex){}
+  }, 500);
+}
+
+function fmt(s){
+  s = Math.floor(s);
+  const m = Math.floor(s/60);
+  const ss = s%60;
+  return m + ':' + (ss<10?'0':'') + ss;
+}
+
+function animBars(on){
+  clearInterval(barTID);
+  const bars = wf.querySelectorAll('.bar');
+  if(!on){bars.forEach(b=>b.style.height='6px');return;}
+  barTID = setInterval(()=>{
+    bars.forEach(b=>{
+      b.style.height = (Math.random()*32+6)+'px';
+    });
+  },110);
+}
+
+function setNotes(on){
+  ['n1','n2','n3'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(on) el.classList.add('on');
+    else el.classList.remove('on');
+  });
+}
+
+function openYT(){
+  window.open(YT_URL, '_blank');
+}
+</script>
+</body>
+</html>
