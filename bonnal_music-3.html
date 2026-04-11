@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>봄날은 간다 — 김윤아 | 해제중 17회 청솔회</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  min-height:100vh;
+  background:linear-gradient(160deg,#ffe8f0 0%,#ffd6e8 25%,#fff0e8 50%,#ffe0f0 75%,#ffeaf5 100%);
+  display:flex;flex-direction:column;
+  align-items:center;
+  padding:30px 16px 40px;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* ── 벚꽃 낙화 ── */
+.petal{
+  position:fixed;
+  top:-30px;
+  font-size:22px;
+  opacity:0;
+  pointer-events:none;
+  z-index:0;
+  animation:falling linear infinite;
+}
+@keyframes falling{
+  0%  {transform:translateY(0)   rotate(0deg)   translateX(0);   opacity:0.9;}
+  25% {transform:translateY(25vh) rotate(90deg)  translateX(20px); opacity:0.8;}
+  50% {transform:translateY(50vh) rotate(180deg) translateX(-15px);opacity:0.7;}
+  75% {transform:translateY(75vh) rotate(270deg) translateX(10px); opacity:0.5;}
+  100%{transform:translateY(105vh)rotate(360deg) translateX(-10px);opacity:0;}
+}
+
+/* ── 카드 ── */
+.card{
+  position:relative;z-index:1;
+  width:100%;max-width:480px;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(12px);
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(220,100,140,0.25),0 0 0 1px rgba(255,180,210,0.4);
+}
+
+/* ── 헤더 ── */
+.header{
+  background:linear-gradient(135deg,#ff85a8 0%,#ffb3cc 40%,#ffd6e8 70%,#ffb3cc 100%);
+  padding:44px 28px 36px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.header::before{
+  content:'';
+  position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='80' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E") center/cover;
+}
+.header-petals{
+  font-size:28px;letter-spacing:6px;
+  margin-bottom:16px;
+  display:block;
+  animation:sway 4s ease-in-out infinite alternate;
+}
+@keyframes sway{from{letter-spacing:4px;}to{letter-spacing:10px;}}
+.header-eyebrow{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:13px;color:rgba(120,30,60,0.75);
+  letter-spacing:4px;margin-bottom:14px;
+  font-weight:700;
+}
+.header-title{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:40px;font-weight:800;
+  color:#6b1a2e;
+  line-height:1.2;margin-bottom:10px;
+  text-shadow:0 2px 8px rgba(255,255,255,0.6);
+}
+.header-artist{
+  font-size:16px;color:rgba(100,20,50,0.75);
+  letter-spacing:2px;margin-bottom:6px;font-weight:500;
+}
+.header-sub{
+  font-size:12px;color:rgba(140,50,80,0.65);
+  letter-spacing:1px;
+}
+
+/* ── 본문 ── */
+.body{padding:32px 28px 28px;}
+
+/* ── 가사 블록 ── */
+.lyric-block{
+  margin-bottom:22px;
+  background:linear-gradient(135deg,rgba(255,220,235,0.6) 0%,rgba(255,240,248,0.4) 100%);
+  border-radius:16px;
+  padding:22px 24px;
+  border-left:4px solid #ff85a8;
+  box-shadow:0 4px 16px rgba(255,100,150,0.1);
+}
+.lyric-text{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:18px;
+  color:#3d0a1e;
+  line-height:2.1;
+  letter-spacing:0.8px;
+  font-weight:700;
+}
+.lyric-meaning{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,150,180,0.3);
+  font-size:13.5px;
+  color:#7a2040;
+  line-height:1.9;
+  letter-spacing:0.3px;
+}
+
+/* ── 구분선 ── */
+.divider{
+  display:flex;align-items:center;gap:12px;
+  margin:26px 0;
+}
+.divider-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,130,170,0.4),transparent);}
+.divider-icon{font-size:20px;}
+
+/* ── 오버랩 박스 ── */
+.overlap-box{
+  background:linear-gradient(135deg,rgba(255,200,220,0.5) 0%,rgba(255,230,240,0.4) 100%);
+  border:2px solid rgba(255,140,180,0.4);
+  border-radius:18px;
+  padding:24px 26px;
+  margin-bottom:26px;
+}
+.overlap-title{
+  font-size:13px;color:#7a1030;
+  letter-spacing:2px;margin-bottom:16px;
+  font-weight:700;
+}
+.overlap-item{
+  display:flex;align-items:flex-start;gap:12px;
+  margin-bottom:13px;
+  font-size:14px;color:#5a1025;
+  line-height:1.8;
+}
+.overlap-item:last-child{margin-bottom:0;}
+.overlap-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#ff85a8;flex-shrink:0;margin-top:7px;
+}
+
+/* ── 서명 ── */
+.sign-box{
+  text-align:center;
+  padding:26px 20px 4px;
+  border-top:2px dashed rgba(255,150,180,0.4);
+}
+.sign-date{
+  font-size:13px;color:#9a3050;
+  letter-spacing:2px;margin-bottom:16px;
+}
+.sign-flower{font-size:28px;margin-bottom:12px;display:block;}
+.sign-name{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:24px;font-weight:800;
+  color:#5a0a20;
+  letter-spacing:4px;margin-bottom:6px;
+}
+.sign-sub{
+  font-size:13px;color:#8a2040;
+  letter-spacing:1.5px;
+}
+
+/* ── 기밀 배지 ── */
+.badge{
+  position:fixed;top:14px;right:14px;z-index:999;
+  background:rgba(180,30,70,0.85);
+  color:#fff;font-size:11px;
+  padding:6px 12px;border-radius:10px;
+  border:1px solid rgba(255,180,200,0.4);
+  backdrop-filter:blur(6px);
+}
+
+/* ── 푸터 배너 ── */
+.footer-banner{
+  position:relative;z-index:1;
+  width:100%;max-width:480px;margin-top:20px;
+  background:linear-gradient(135deg,#1a2744 0%,#253562 50%,#1a2744 100%);
+  border-radius:16px;
+  padding:20px 28px;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  border-top:4px solid #c9a84c;
+  box-shadow:0 8px 30px rgba(0,0,0,0.25);
+}
+.f-left{display:flex;align-items:flex-start;gap:12px;}
+.f-ico{
+  width:46px;height:46px;background:#c9a84c;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;border:2px solid #e0c070;margin-top:2px;
+}
+.f-text-block{display:block;}
+.f-name{display:block;font-family:'Nanum Myeongjo',serif;font-size:18px;font-weight:700;color:#fff;line-height:1.3;}
+.f-tax{display:block;font-family:'Nanum Myeongjo',serif;font-size:10px;color:#fff;letter-spacing:2px;margin:4px 0 0 4px;}
+.f-since{display:block;font-family:'Nanum Myeongjo',serif;font-size:10px;color:#fff;letter-spacing:2px;margin:2px 0 0 4px;}
+.f-right{display:flex;flex-direction:column;align-items:flex-end;text-align:right;}
+.f-addr1,.f-addr2{font-size:11.5px;color:#fff;line-height:1.9;}
+.f-tel{font-size:12px;color:#fff;font-weight:700;line-height:1.9;}
+.footer-bottom{
+  position:relative;z-index:1;
+  height:4px;width:100%;max-width:480px;
+  background:linear-gradient(90deg,#c9a84c,#1a2744,#c9a84c);
+  border-radius:0 0 4px 4px;
+}
+</style>
+</head>
+<body>
+
+<!-- 벚꽃 낙화 20개 -->
+<div class="petal" style="left:3%;animation-duration:7s;animation-delay:0s;">🌸</div>
+<div class="petal" style="left:9%;animation-duration:10s;animation-delay:1.5s;font-size:16px;">🌸</div>
+<div class="petal" style="left:15%;animation-duration:8s;animation-delay:0.5s;">🌷</div>
+<div class="petal" style="left:22%;animation-duration:12s;animation-delay:2s;font-size:14px;">🌸</div>
+<div class="petal" style="left:28%;animation-duration:9s;animation-delay:3s;">🌸</div>
+<div class="petal" style="left:34%;animation-duration:11s;animation-delay:0.8s;font-size:18px;">🌷</div>
+<div class="petal" style="left:40%;animation-duration:7.5s;animation-delay:1.2s;">🌸</div>
+<div class="petal" style="left:47%;animation-duration:13s;animation-delay:2.5s;font-size:16px;">🌸</div>
+<div class="petal" style="left:53%;animation-duration:8.5s;animation-delay:0.3s;">🌸</div>
+<div class="petal" style="left:59%;animation-duration:10s;animation-delay:1.8s;font-size:14px;">🌷</div>
+<div class="petal" style="left:65%;animation-duration:9.5s;animation-delay:3.5s;">🌸</div>
+<div class="petal" style="left:71%;animation-duration:7s;animation-delay:1s;font-size:20px;">🌸</div>
+<div class="petal" style="left:76%;animation-duration:11s;animation-delay:2.2s;">🌷</div>
+<div class="petal" style="left:82%;animation-duration:8s;animation-delay:0.7s;font-size:16px;">🌸</div>
+<div class="petal" style="left:87%;animation-duration:12s;animation-delay:1.5s;">🌸</div>
+<div class="petal" style="left:92%;animation-duration:9s;animation-delay:2.8s;font-size:14px;">🌸</div>
+<div class="petal" style="left:5%;animation-duration:14s;animation-delay:4s;">🌷</div>
+<div class="petal" style="left:50%;animation-duration:6.5s;animation-delay:0.2s;font-size:24px;">🌸</div>
+<div class="petal" style="left:37%;animation-duration:15s;animation-delay:5s;font-size:12px;">🌸</div>
+<div class="petal" style="left:73%;animation-duration:8s;animation-delay:3.8s;">🌷</div>
+
+<div class="badge">🌸 해제중 17회 청솔회</div>
+
+<div class="card">
+
+  <div class="header">
+    <span class="header-petals">🌸 🌷 🌸 🌷 🌸</span>
+    <div class="header-eyebrow">SPRING · 2026 · 봄날은 간다</div>
+    <div class="header-title">봄날은 간다</div>
+    <div class="header-artist">김윤아 (KIMYUNA)</div>
+    <div class="header-sub">Shadow Of Your Smile (2001) · 봄날은 간다 OST</div>
+  </div>
+
+  <div class="body">
+
+    <div class="lyric-block">
+      <div class="lyric-text">
+        눈을 감으면 문득 그리운 날의 기억<br>
+        아직까지도 마음이 저려 오는 건
+      </div>
+      <div class="lyric-meaning">
+        🌸 새벽 고속버스 창가에 기대어 눈 감으면<br>
+        자연스럽게 떠오르는 해제중 그 시절
+      </div>
+    </div>
+
+    <div class="lyric-block">
+      <div class="lyric-text">
+        그건 아마 사람도 피고 지는 꽃처럼<br>
+        아름다워서 슬프기 때문일 거야 아마도
+      </div>
+      <div class="lyric-meaning">
+        🌸 야유회가 즐거울수록 문득 드는 생각<br>
+        "우리 이렇게 몇 번이나 더 함께할 수 있을까"
+      </div>
+    </div>
+
+    <div class="lyric-block">
+      <div class="lyric-text">
+        봄날은 가네 무심히도 꽃잎은 지네 바람에<br>
+        머물 수 없던 아름다운 사람들
+      </div>
+      <div class="lyric-meaning">
+        🌸 창밖으로 스쳐 지나가는 봄 들판<br>
+        멈추고 싶지만 버스는 달린다 — 오늘 이 순간처럼
+      </div>
+    </div>
+
+    <div class="lyric-block">
+      <div class="lyric-text">
+        가만히 눈감으면 잡힐 것 같은<br>
+        아련히 마음 아픈 추억 같은 것들
+      </div>
+      <div class="lyric-meaning">
+        🌸 고향 무안 땅을 밟는 순간<br>
+        잡힐 듯 잡히지 않는 그 시절 향기
+      </div>
+    </div>
+
+    <div class="lyric-block">
+      <div class="lyric-text">
+        봄은 또 오고 꽃은 피고 또 지고 피고<br>
+        아름다워서 너무나 슬픈 이야기
+      </div>
+      <div class="lyric-meaning">
+        🌸 매년 봄은 오지만<br>
+        지금 이 나이에 함께하는 이 봄은 다시 오지 않는다
+      </div>
+    </div>
+
+    <div class="lyric-block">
+      <div class="lyric-text">
+        그건 아마 사람도 피고 지는 꽃처럼<br>
+        아름다워서 슬프기 때문일 거야 아마도
+      </div>
+      <div class="lyric-meaning">
+        🌸 해제중 17회 청솔회 — 함께 피고 진 우리들<br>
+        그래서 아름답고, 그래서 아련하다
+      </div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-icon">🌸</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="overlap-box">
+      <div class="overlap-title">🎵 오늘 야유회와 이 노래가 겹치는 이유</div>
+      <div class="overlap-item">
+        <div class="overlap-dot"></div>
+        <div>새벽 고속버스 창밖 봄 들판 → "꽃잎은 지네 바람에"</div>
+      </div>
+      <div class="overlap-item">
+        <div class="overlap-dot"></div>
+        <div>고향 무안 땅 밟는 순간 → "잡힐 것 같은 추억"</div>
+      </div>
+      <div class="overlap-item">
+        <div class="overlap-dot"></div>
+        <div>50대 중반 함께하는 봄 → "아름다워서 슬픈 이야기"</div>
+      </div>
+      <div class="overlap-item">
+        <div class="overlap-dot"></div>
+        <div>해제중 17회 청솔회 우정 → "머물 수 없던 아름다운 사람들"</div>
+      </div>
+    </div>
+
+    <div class="sign-box">
+      <div class="sign-date">2026년 4월 11일 · 봄날</div>
+      <span class="sign-flower">🌸</span>
+      <div class="sign-name">친 구 &nbsp;&nbsp; 이 종 수</div>
+      <div class="sign-sub">해제남초 · 해제중 17회 · 청솔회</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer-banner">
+  <div class="f-left">
+    <div class="f-ico">⚖</div>
+    <div class="f-text-block">
+      <span class="f-name">이종수세무회계사무소</span>
+      <span class="f-tax">TAX &amp; ACCOUNTING</span>
+      <span class="f-since">SINCE 2005</span>
+    </div>
+  </div>
+  <div class="f-right">
+    <div class="f-addr1">서울 서초구 서초대로 23길 14</div>
+    <div class="f-addr2">내방프라자 202호</div>
+    <div class="f-tel">02)3478-0932 &nbsp; 010-7579-0543</div>
+  </div>
+</div>
+<div class="footer-bottom"></div>
+
+
+<!-- 유튜브 배경음악 숨김 플레이어 -->
+<div id="yt-player" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;"></div>
+
+<!-- 음악 컨트롤 버튼 -->
+<div id="music-wrap" style="position:fixed;bottom:20px;right:16px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+  <div id="music-toast" style="
+    background:rgba(180,30,70,0.88);color:#fff;
+    font-size:12px;padding:7px 14px;border-radius:12px;
+    font-family:'Noto Sans KR',sans-serif;
+    white-space:nowrap;line-height:1.6;
+    box-shadow:0 4px 16px rgba(180,30,70,0.4);
+    transition:opacity 0.8s;
+  ">🎵 봄날은 간다 — 김윤아<br><span style="font-size:10px;opacity:0.8;">카드를 터치하면 재생됩니다</span></div>
+  <button id="music-btn" onclick="toggleMusic()" style="
+    width:56px;height:56px;border-radius:50%;border:none;
+    background:linear-gradient(135deg,#ff85a8,#e84d7a);
+    color:#fff;font-size:22px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 20px rgba(255,100,150,0.6);
+    animation:btnPulse 2s ease infinite;
+    font-family:sans-serif;
+  ">♪</button>
+</div>
+
+<style>
+@keyframes btnPulse{
+  0%{box-shadow:0 4px 20px rgba(255,100,150,0.6);}
+  50%{box-shadow:0 4px 32px rgba(255,100,150,1),0 0 0 8px rgba(255,150,180,0.2);}
+  100%{box-shadow:0 4px 20px rgba(255,100,150,0.6);}
+}
+</style>
+
+<script>
+var player=null,playing=false,apiReady=false;
+
+// YouTube IFrame API 로드
+(function(){
+  var s=document.createElement('script');
+  s.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+})();
+
+function onYouTubeIframeAPIReady(){
+  apiReady=true;
+  player=new YT.Player('yt-player',{
+    videoId:'sq_bgLSm40I',
+    playerVars:{
+      autoplay:0,controls:0,
+      loop:1,playlist:'sq_bgLSm40I',
+      modestbranding:1,playsinline:1
+    },
+    events:{
+      onReady:function(e){
+        e.target.setVolume(65);
+        // 첫 터치/클릭 시 자동재생
+        function startOnce(){
+          if(!playing&&apiReady){e.target.playVideo();}
+          document.removeEventListener('click',startOnce);
+          document.removeEventListener('touchend',startOnce);
+        }
+        document.addEventListener('click',startOnce,{once:true});
+        document.addEventListener('touchend',startOnce,{once:true});
+        // 4초 후 토스트 숨김
+        setTimeout(function(){
+          var t=document.getElementById('music-toast');
+          if(t)t.style.opacity='0';
+        },4000);
+      },
+      onStateChange:function(e){
+        playing=(e.data===1);
+        updateBtn();
+      }
+    }
+  });
+}
+
+function toggleMusic(){
+  if(!apiReady||!player)return;
+  if(playing){player.pauseVideo();}
+  else{player.playVideo();}
+}
+
+function updateBtn(){
+  var btn=document.getElementById('music-btn');
+  if(playing){
+    btn.textContent='⏸';
+    btn.style.background='linear-gradient(135deg,#c0392b,#7b241c)';
+    btn.style.boxShadow='0 4px 20px rgba(192,57,43,0.6)';
+    btn.style.animation='none';
+  }else{
+    btn.textContent='♪';
+    btn.style.background='linear-gradient(135deg,#ff85a8,#e84d7a)';
+    btn.style.boxShadow='0 4px 20px rgba(255,100,150,0.6)';
+    btn.style.animation='btnPulse 2s ease infinite';
+  }
+}
+</script>
+
+</body>
+</html>
